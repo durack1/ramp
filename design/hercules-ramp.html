@@ -1,0 +1,750 @@
+<title>Hercules' Bed Ramp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a single workshop sheet. Controls and the verdict sit together at the top, three scaled drawings follow, then tables. */
+:root{
+  --paper:#f3f5f8; --sheet:#ffffff; --ink:#1c2740; --muted:#5d6880; --line:#d3d9e4;
+  --marker:#2c4fb8;            /* the blue pen of the original sketch */
+  --timber:#c9843f; --timber-soft:#f1dcc2;
+  --gum:#5f8a54; --gum-soft:#dfead9;
+  --warn:#b4541a; --warn-soft:#f8e3d3;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#111622; --sheet:#182032; --ink:#e6eaf3; --muted:#9aa6bd; --line:#2e3950;
+  --marker:#8fa9ff; --timber:#d99a57; --timber-soft:#3d3021;
+  --gum:#8fbf82; --gum-soft:#24352a; --warn:#f0a26b; --warn-soft:#3f2a1c; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#111622; --sheet:#182032; --ink:#e6eaf3; --muted:#9aa6bd; --line:#2e3950;
+  --marker:#8fa9ff; --timber:#d99a57; --timber-soft:#3d3021;
+  --gum:#8fbf82; --gum-soft:#24352a; --warn:#f0a26b; --warn-soft:#3f2a1c; color-scheme:dark }
+
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(28px,5vw,40px);letter-spacing:-0.01em}
+h2{font-size:22px}
+h3{font-size:16px}
+p{margin:0;max-width:68ch}
+section{display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--marker)}
+.lede{font-size:17px;color:var(--ink)}
+.muted{color:var(--muted)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+@media (max-width:760px){.bench{grid-template-columns:minmax(0,1fr)}}
+.verdict{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.angle{font-family:var(--display);font-size:64px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;align-self:flex-start}
+.chip.good{background:var(--gum-soft);color:var(--gum)}
+.chip.mid{background:var(--timber-soft);color:var(--timber)}
+.chip.bad{background:var(--warn-soft);color:var(--warn)}
+.big{font-family:var(--display);font-size:34px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.profile{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:0}
+.facts div{display:flex;flex-direction:column}
+.facts dt{font-size:12px;color:var(--muted)}
+.facts dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;min-width:0}
+.controls label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.controls input{font:600 15px var(--mono);color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:8px 10px;width:100%;box-sizing:border-box}
+.controls input:focus-visible{outline:2px solid var(--marker);outline-offset:1px}
+.controls small{color:var(--muted);font-size:11px;line-height:1.35}
+
+.drawing{background:var(--sheet);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.drawing svg{display:block;width:100%;min-width:640px;height:auto}
+.pair{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+@media (max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}}
+.pair>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pair .drawing svg{min-width:420px}
+figcaption,.cap{font-size:13px;color:var(--muted)}
+
+svg text{font-family:var(--mono);fill:var(--ink)}
+.s-panel{fill:var(--timber-soft);stroke:var(--timber)}
+.s-deck{fill:none;stroke:var(--ink)}
+.s-rail{fill:var(--timber);stroke:none;opacity:.55}
+.s-mat{fill:var(--gum-soft);stroke:var(--gum)}
+.s-floor{stroke:var(--muted);fill:none}
+.s-dim{stroke:var(--marker);fill:none}
+.s-dimt{fill:var(--marker)}
+.s-thin{stroke:var(--muted);fill:none}
+.s-dog{fill:var(--ink);stroke:none}
+.s-note{fill:var(--muted)}
+.s-drawer{fill:var(--sheet);stroke:var(--timber)}
+.s-cut{fill:var(--timber);stroke:var(--ink)}
+.shop{display:flex;flex-direction:column;gap:8px;min-width:0}
+
+.tblwrap{overflow-x:auto;background:var(--sheet);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.pick td{background:var(--gum-soft)}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.cols>div{display:flex;flex-direction:column;gap:10px;min-width:0}
+.flag{border-left:3px solid var(--warn);background:var(--warn-soft);padding:12px 16px;border-radius:0 6px 6px 0}
+.flag p{max-width:76ch}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <span class="eyebrow">Bedside ramp · king bed · miniature dachshund</span>
+    <h1>Hercules' Bed Ramp</h1>
+    <p class="lede">A straight ramp along the side of the bed, with a lift-up lid over the storage wedge and two drawers under the landing. Every figure below is driven by the seven measurements in the boxes, so correct any I misread and the drawings and cut list follow.</p>
+  </header>
+
+
+  <section>
+    <div class="bench">
+      <div class="verdict">
+        <span class="eyebrow">Ramp angle</span>
+        <div class="angle" id="outAngle">–</div>
+        <span class="chip" id="outChip"></span>
+        <p class="muted" id="outVerdict" style="font-size:14px"></p>
+        <dl class="facts">
+          <div><dt>Height climbed on the slope</dt><dd id="fRise"></dd></div>
+          <div><dt>Ramp run on floor</dt><dd id="fRun"></dd></div>
+          <div><dt>Walking surface</dt><dd id="fSurf"></dd></div>
+          <div><dt>Step at bottom / top</dt><dd id="fGrad"></dd></div>
+          <div><dt>Storage under lid</dt><dd id="fVol"></dd></div>
+          <div><dt>Each drawer (inside)</dt><dd id="fDrw"></dd></div>
+        </dl>
+      </div>
+      <div class="controls">
+        <label>Mattress edge above floor (mm)<input id="inHm" type="number" value="660" min="300" max="1000" step="1"><small>26 in at the edge, where Hercules steps on. It crowns up to 27 in (686) on the flat.</small></label>
+        <label>Overall length (mm)<input id="inL" type="number" value="1970" min="1200" max="3200" step="10"><small>1970 = length of the bed's side rail. Each extra 100 mm takes off about 1°.</small></label>
+        <label>Landing length (mm)<input id="inP" type="number" value="450" min="300" max="800" step="10"><small>Hercules is ~380 mm chest to rump, so 450 lets him turn with all four paws level.</small></label>
+        <label>Width (mm)<input id="inW" type="number" value="500" min="350" max="900" step="10"><small>Overall, outside the side panels. 500 leaves 464 of walking width between the kerbs; the sketch had 600.</small></label>
+        <label>Frame ledge beyond mattress (mm)<input id="inRidge" type="number" value="41" min="0" max="150" step="1"><small>1⅝ in, with the mattress flush against it. The landing overhangs this to reach the mattress.</small></label>
+        <label>Step up from landing to mattress (mm)<input id="inDrop" type="number" value="75" min="0" max="150" step="5"><small>Measured to the mattress edge. Each 25 mm takes off about 0.9°.</small></label>
+        <label>Step up onto the ramp (mm)<input id="inToe" type="number" value="75" min="0" max="150" step="5"><small>The 2–4 in raised start: 50–100 mm. Each 25 mm takes off about 0.9°.</small></label>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Hercules</h2>
+    <div class="pair">
+      <div>
+        <div class="drawing"><svg id="svgDog" role="img" aria-label="Side profile of Hercules with his measurements in millimetres"></svg></div>
+        <p class="cap">Dimensions in millimetres, read from the two tape-measure photos.</p>
+      </div>
+      <div class="profile">
+        <dl class="facts">
+          <div><dt>Height at shoulder</dt><dd class="big">220 mm</dd></div>
+          <div><dt>Weight</dt><dd class="big">8.1 kg</dd></div>
+        </dl>
+        <dl class="facts">
+          <div><dt>Breed</dt><dd>Miniature dachshund</dd></div>
+          <div><dt>Coat</dt><dd>Smooth, black and tan</dd></div>
+          <div><dt>Height in inches</dt><dd>8&frac12;&ndash;9 in</dd></div>
+          <div><dt>Weighed</dt><dd>2 Dec 2026</dd></div>
+          <div><dt>Paw to paw</dt><dd>280 mm</dd></div>
+          <div><dt>Rump to chest / nose</dt><dd>&asymp; 380 / 620 mm</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Side elevation</h2>
+    <div class="drawing"><svg id="svgSide" role="img" aria-label="Side elevation of the ramp against the bed"></svg></div>
+    <p class="cap">Seen from the room. The bed's side rail and mattress are drawn behind the ramp; Hercules is to scale (about 220 mm at the shoulder, 280 mm between front and back paws).</p>
+  </section>
+
+  <section>
+    <div class="pair">
+      <div>
+        <h2>Plan</h2>
+        <div class="drawing"><svg id="svgPlan" role="img" aria-label="Plan view of the ramp beside the bed"></svg></div>
+        <p class="cap">From above. Traction battens run across the ramp; the landing deck reaches over the frame ledge to the mattress.</p>
+      </div>
+      <div>
+        <h2>Section at the landing</h2>
+        <div class="drawing"><svg id="svgEnd" role="img" aria-label="Cross section through the landing and bed frame"></svg></div>
+        <p class="cap">Looking along the bed. The carcass stands against the rail; only the deck crosses the ledge.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How shallow can it go?</h2>
+    <p>For a long-backed dog, the usual advice is to stay under about 25° and aim for 18–20° where you can, more so for an older dog. The length is fixed by the bed rail, so the angle comes down by taking height off the slope: a step up onto the ramp at the bottom and a step up onto the mattress at the top. Every 25 mm moved into a step is worth about 0.9°.</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Layout</th><th class="num">Angle</th><th class="num">Footprint</th><th>What it costs</th></tr></thead>
+      <tbody id="optBody"></tbody>
+    </table></div>
+    <p><strong>My recommendation:</strong> the stepped straight ramp as drawn. Keep each step at or under 100 mm, which is less than half of Hercules' shoulder height. The bottom step is the one to be careful with, because he comes down it front-first onto the floor; if he hesitates there, drop it to 75 mm and take the difference at the mattress, where the landing is soft. The switchback no longer earns its extra width and joinery.</p>
+  </section>
+
+  <section>
+    <h2>Measurements used</h2>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Measurement</th><th class="num">Tape</th><th class="num">Metric</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td>Mattress above carpet, edge / flat top</td><td class="num">26 in / 27 in</td><td class="num">660 / 686 mm</td><td>Landing height is set from the edge, where Hercules steps on. Measured by you.</td></tr>
+        <tr><td>Top of timber side rail</td><td class="num">≈ 16 in</td><td class="num">≈ 405 mm</td><td>Above this, there is a gap between ramp and mattress that needs a kerb.</td></tr>
+        <tr><td>Underside of side rail</td><td class="num">≈ 6½ in</td><td class="num">≈ 165 mm</td><td>Nothing of the ramp needs to tuck under the bed.</td></tr>
+        <tr><td>Side rail length to the foot corner</td><td class="num">≈ 77 in</td><td class="num">≈ 1960–1970 mm</td><td>Overall length, matching the 1970 on your sketch.</td></tr>
+        <tr><td>Frame ledge beyond the mattress</td><td class="num">1⅝ in</td><td class="num">41 mm</td><td>Landing overhang; the mattress sits flush against the ledge. Measured by you.</td></tr>
+        <tr><td>Hercules, floor to shoulder</td><td class="num">≈ 8½–9 in</td><td class="num">≈ 220 mm</td><td>Kerb height (80 mm is above his wrists, below his chest).</td></tr>
+        <tr><td>Hercules, back paws to front paws</td><td class="num">≈ 11 in</td><td class="num">≈ 280 mm</td><td>Batten spacing (180 mm, so one is always under a pair of paws).</td></tr>
+        <tr><td>Hercules, rump to chest / to nose</td><td class="num">≈ 15 in / 24½ in</td><td class="num">≈ 380 / 620 mm</td><td>Landing length and turning room.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Construction</h2>
+    <div class="cols">
+      <div>
+        <h3>Carcass</h3>
+        <ul>
+          <li>Two full-length side panels in 18 mm plywood, cut to the ramp profile and standing 80 mm proud of the walking surface so they double as kerbs.</li>
+          <li>The ramp deck and landing sit between the sides on 30 × 45 solid timber ledgers, glued and screwed every 150 mm, so the load goes straight into the panels. They are sized for a child jumping on the ramp, not only for Hercules.</li>
+          <li>An open U-shaped frame half-way along the lid ties the two side panels together so they cannot spread or rack, and leaves the storage in one piece.</li>
+          <li>A bulkhead under the top of the ramp separates the storage wedge from the drawer cabinet. A 12 mm base ties everything square and keeps stored things off the carpet.</li>
+          <li>On the bed side, the panel under the landing stops below the deck so the deck can pass over the frame ledge. Felt pads where the carcass touches the rail.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Storage</h3>
+        <ul>
+          <li>The lower 350 mm of the ramp is fixed: it is too low to store anything under and it braces the toe.</li>
+          <li>The rest of the ramp is one lid on a continuous hinge at the landing, lifting the way your sketch arrow shows. It weighs about <span class="num" id="lidKg"></span> with carpet, so fit a pair of gas struts or a locking lid stay so it cannot drop.</li>
+          <li>Two drawers under the landing open into the room on full-extension slides. Three shallower ones fit the same opening if you prefer.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>For Hercules</h3>
+        <ul>
+          <li>Short-pile carpet glued to the ramp and landing, over 6 mm half-round battens every 180 mm. Bare ply or paint is too slippery at this angle.</li>
+          <li>The ramp starts on a step so less height is left for the slope. Round over the front edge and wrap the carpet down the riser so his paws meet a soft nose.</li>
+          <li>The landing sits below the mattress, so he steps up onto the bed and down onto a level, carpeted surface.</li>
+          <li>No kerb on the bed side of the landing; kerbs on the room side and the far end so he cannot overshoot.</li>
+          <li>The landing is level, so he does his turn on flat ground, never on the slope.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Shop drawings</h2>
+    <p>For the carpenter. All dimensions are in millimetres and are to bare plywood. Part letters match the cut list below. Every drawing follows the measurement boxes at the top of this page, so set those to the final values before printing or handing this over.</p>
+    <div class="shop">
+      <h3>Assembly: section along the centreline</h3>
+      <div class="drawing"><svg id="svgAsm" role="img" aria-label="Long section through the ramp showing every part"></svg></div>
+      <p class="cap" id="capAsm"></p>
+    </div>
+    <div class="shop">
+      <h3>A · Room-side panel</h3>
+      <div class="drawing"><svg id="svgPanA" role="img" aria-label="Room-side panel with dimensions"></svg></div>
+      <p class="cap" id="capA"></p>
+    </div>
+    <div class="shop">
+      <h3>B · Bed-side panel</h3>
+      <div class="drawing"><svg id="svgPanB" role="img" aria-label="Bed-side panel with dimensions"></svg></div>
+      <p class="cap" id="capB"></p>
+    </div>
+    <div class="shop">
+      <h3>C, D, E · Deck pieces</h3>
+      <div class="drawing"><svg id="svgDeck" role="img" aria-label="Fixed toe, ramp lid and landing deck laid flat with dimensions"></svg></div>
+      <p class="cap" id="capDeck"></p>
+    </div>
+    <div class="shop">
+      <h3>F, G, H, Q · Cross panels and mid frame</h3>
+      <div class="drawing"><svg id="svgCross" role="img" aria-label="Toe riser, bulkhead, end panel and mid frame with dimensions"></svg></div>
+      <p class="cap" id="capCross"></p>
+    </div>
+    <div class="pair">
+      <div>
+        <h3>M, N, R · Drawers</h3>
+        <div class="drawing"><svg id="svgDrw" role="img" aria-label="Drawer opening and fronts in the room-side panel"></svg></div>
+        <p class="cap" id="capDrw"></p>
+      </div>
+      <div>
+        <h3>P · Anti-tip hooks</h3>
+        <div class="drawing"><svg id="svgHook" role="img" aria-label="Section through the bed rail showing the hook bracket"></svg></div>
+        <p class="cap" id="capHook"></p>
+      </div>
+    </div>
+    <div class="shop">
+      <div>
+        <h3>How the hooks work</h3>
+        <ul>
+          <li>Two brackets P, bent from 40 × 4 flat steel, each bolted to the outside of panel B with two M6 bolts into T-nuts. The bolt holes in the bracket are vertical slots, so the height is set on site.</li>
+          <li>Set the height with the ramp standing on the carpet under its own weight: the underside of the bracket sits 5 clear of the top of the bed rail, so the bed frame carries none of the ramp.</li>
+          <li>The lip drops 30 between the mattress and the rail. If the ramp is pulled or tipped towards the room, the lip meets the inside of the rail before it can lift clear.</li>
+          <li>Felt on the underside of the bracket and on the inner face of the lip, and on the face of B that touches the rail, so nothing hard touches the bed frame.</li>
+          <li>Recess the T-nuts flush into the inside face of B, so the lower ones clear the edge of the lid.</li>
+          <li>To fit, tilt the bed side of the ramp up about 40, pass both lips over the rail and lower it.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Notes for the build</h3>
+    <ul>
+      <li>Plywood: 18 mm structural or birch for parts A to H, M and Q; 12 mm for the base J and the drawer boxes N.</li>
+      <li>Ledgers K and L and slide packers R: 30 × 45 solid timber (pine or hardwood), 30 off the panel and 45 deep. Glue them and screw through from the panel face every 150. They carry everything that lands on the ramp.</li>
+      <li>Mid frame Q: one piece of 18 mm ply with a U-shaped cut-out, glued and screwed to A, B and the base J, with the tops of its uprights tight under the ledgers K. Keep the lid struts or stay clear of it.</li>
+      <li>Drawer opening: leave a full 48 of panel A between the opening and the landing end. Do not widen the opening to gain drawer width.</li>
+      <li>Heights are to the top of the plywood. Carpet goes on top of the walking surfaces, so allow for its thickness (typically 6 to 8 mm) if the landing height matters to the millimetre.</li>
+      <li>Decks C, D and E sit between panels A and B on the ledgers K and L, with their top faces on the dashed walking-surface line.</li>
+      <li>Glue and screw every fixed joint. The lid D is the only moving part; it must not be able to drop, so fit struts or a locking stay.</li>
+      <li>The landing is drawn at the right-hand end as seen from the room. Confirm which end it goes before cutting B and the drawer opening in A; the opposite hand is a mirror image.</li>
+      <li>Check on site before cutting: mattress edge height, frame ledge width and the length of the bed's side rail.</li>
+      <li>Ease all exposed edges, and round over the front edge of C and the top edges of the kerbs.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Cut list</h2>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Part</th><th class="num">Qty</th><th class="num">Size (mm)</th><th>Material and notes</th></tr></thead>
+      <tbody id="cutBody"></tbody>
+    </table></div>
+    <p class="muted" id="sheetNote" style="font-size:14px"></p>
+    <h3>Hardware</h3>
+    <ul id="hwList"></ul>
+  </section>
+
+  <section>
+    <h2>Check before cutting</h2>
+    <ul>
+      <li>Which end the landing goes. The drawings put it at the right; mirror them if the head of the bed is on the other side.</li>
+      <li>How far past the foot of the bed the toe could reach without blocking a door or walkway.</li>
+      <li>That the drawers have about 550 mm of clear floor in front to open fully.</li>
+      <li>The height of the top of the bed's side rail above the carpet. It is drawn at 405 mm from the photo, and the hook brackets are set from it.</li>
+      <li>That a 4 mm steel lip slides down between the mattress and the inside of the rail at both bracket positions.</li>
+      <li>The step heights, by trial: stack books to 75 and 100 mm and watch Hercules go up and, more importantly, down before committing.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function(){
+  var T=18, KERB=80, TOE=350, RAILTOP=405, RAILBOT=165, LT=30, LD=45, MG=48, QU=80;
+  var $=function(id){return document.getElementById(id)};
+  var r=function(v){return Math.round(v)};
+  var mm=function(v){return r(v).toLocaleString('en-AU')+' mm'};
+  var deg=function(rad){return rad*180/Math.PI};
+  var el=function(tag,attrs,txt){var s='<'+tag;for(var k in attrs)s+=' '+k+'="'+attrs[k]+'"';return s+(txt==null?'/>':'>'+txt+'</'+tag+'>')};
+
+  function read(id,fallback){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:(v===0?0:fallback)}
+
+  function frame(id,w,h,mL,mT,mR,mB,div){
+    var vw=w+mL+mR, vh=h+mT+mB;
+    return {fs:vw/div, X:function(x){return mL+x}, Y:function(y){return mT+h-y},
+      put:function(g){var n=$(id); n.setAttribute('viewBox','0 0 '+r(vw)+' '+r(vh)); n.innerHTML=g}};
+  }
+  function tx(x,y,str,fs,anchor,cls){return el('text',{x:x,y:y,'font-size':fs,'text-anchor':anchor||'start','class':cls||'s-ink'},str)}
+  function dimH(x1,x2,y,label,fs){
+    var t=fs*0.35;
+    return el('line',{x1:x1,y1:y,x2:x2,y2:y,'class':'s-dim','stroke-width':fs*0.07})+
+      el('line',{x1:x1,y1:y-t,x2:x1,y2:y+t,'class':'s-dim','stroke-width':fs*0.07})+
+      el('line',{x1:x2,y1:y-t,x2:x2,y2:y+t,'class':'s-dim','stroke-width':fs*0.07})+
+      el('text',{x:(x1+x2)/2,y:y-fs*0.4,'text-anchor':'middle','font-size':fs,'class':'s-dimt'},label);
+  }
+  function dimV(x,y1,y2,label,fs,left){
+    var t=fs*0.35, my=(y1+y2)/2;
+    return el('line',{x1:x,y1:y1,x2:x,y2:y2,'class':'s-dim','stroke-width':fs*0.07})+
+      el('line',{x1:x-t,y1:y1,x2:x+t,y2:y1,'class':'s-dim','stroke-width':fs*0.07})+
+      el('line',{x1:x-t,y1:y2,x2:x+t,y2:y2,'class':'s-dim','stroke-width':fs*0.07})+
+      el('text',{x:left?x-fs*0.5:x+fs*0.5,y:my+fs*0.35,'font-size':fs,'text-anchor':left?'end':'start','class':'s-dimt'},label);
+  }
+
+  function draw(){
+    var Hm=read('inHm',660), L=read('inL',1970), P=read('inP',450), W=read('inW',500),
+        ridge=read('inRidge',41), drop=read('inDrop',75), toe=read('inToe',75);
+    var H=Hm-drop, rise=Math.max(H-toe,10), R=Math.max(L-P,200), th=Math.atan(rise/R), S=Math.sqrt(R*R+rise*rise);
+    var Wi=W-2*T, ov=Math.max(ridge-5,0), a=deg(th);
+    var lidLen=Math.max(S-TOE,100);
+    var xToe=TOE*Math.cos(th);
+    var vol=0.5*(R-xToe)*( (H-T-12) + Math.max(toe+xToe*Math.tan(th)-T-12,0) )*Wi/1e6; // litres
+    var lidKg=lidLen*(Wi-4)*T/1e9*600 + lidLen*Wi/1e6*2;
+    var slide=Math.min(550,Math.max(250,Math.floor((Wi-20)/50)*50));
+    var OW=Math.max(P-T-MG,150), cxo=T+OW/2; // drawer opening width, and its centre measured from the bulkhead line
+    var boxW=OW-26, OH=Math.max(H-T-LD-70,170), frontH=Math.floor((OH-9)/2), boxH=frontH-30;
+
+    // verdict
+    $('outAngle').textContent=a.toFixed(1)+'°';
+    var chip=$('outChip');
+    if(a<=20){chip.className='chip good';chip.textContent='Gentle';$('outVerdict').textContent='Inside the 18–20° range to aim for with a dachshund.';}
+    else if(a<=25){chip.className='chip mid';chip.textContent='Workable, not ideal';$('outVerdict').textContent='Fine with carpet and battens, but steeper than the 18–20° to aim for. '+mm(rise/Math.tan(20*Math.PI/180)+P)+' overall would reach 20°.';}
+    else{chip.className='chip bad';chip.textContent='Too steep';$('outVerdict').textContent='Over 25°. Lengthen the ramp, shorten the landing, or switch to the switchback layout.';}
+    $('fRise').textContent=mm(rise); $('fRun').textContent=mm(R); $('fSurf').textContent=mm(S);
+    $('fGrad').textContent=r(toe)+' / '+r(drop)+' mm';
+    $('fVol').textContent='≈ '+r(vol/5)*5+' L';
+    $('fDrw').textContent=r(boxW-24)+' × '+r(slide-24)+' × '+r(boxH-12);
+    $('lidKg').textContent=lidKg.toFixed(0)+' kg';
+
+    // ---------- side elevation ----------
+    var mL=140,mR=330,mT=150,mB=250, vbW=L+mL+mR, vbH=Hm+KERB+mT+mB, fs=vbW/52;
+    var X=function(x){return mL+x}, Y=function(y){return mT+Hm+KERB-y};
+    var s='';
+    s+=el('rect',{x:X(0),y:Y(Hm),width:L,height:Hm-RAILTOP,'class':'s-mat','stroke-width':3,'stroke-dasharray':'14 10'});
+    s+=el('rect',{x:X(0),y:Y(RAILTOP),width:L,height:RAILTOP-RAILBOT,'class':'s-rail'});
+    s+=el('text',{x:X(40),y:Y(Hm)+fs*1.3,'font-size':fs*0.85,'class':'s-note'},'mattress');
+    s+=el('text',{x:X(40),y:Y(RAILTOP)+fs*1.3,'font-size':fs*0.85,'class':'s-note'},'bed side rail');
+    var kx=0, ky=toe+KERB;
+    s+=el('polygon',{points:[X(0),Y(0),X(L),Y(0),X(L),Y(H+KERB),X(R),Y(H+KERB),X(kx),Y(ky)].join(' '),'class':'s-panel','stroke-width':4});
+    s+=el('polyline',{points:[X(0),Y(0),X(0),Y(toe),X(R),Y(H),X(L),Y(H)].join(' '),'class':'s-deck','stroke-width':9,'stroke-linejoin':'round'});
+    s+=el('line',{x1:X(R),y1:Y(0),x2:X(R),y2:Y(H),'class':'s-thin','stroke-width':3,'stroke-dasharray':'12 9'});
+    // drawers
+    var dw=OW-6, dy0=70;
+    for(var i=0;i<2;i++){
+      var yb=dy0+3+i*(frontH+3);
+      s+=el('rect',{x:X(R+T+3),y:Y(yb+frontH),width:dw,height:frontH,'class':'s-drawer','stroke-width':3});
+      s+=el('line',{x1:X(R+cxo-45),y1:Y(yb+frontH*0.62),x2:X(R+cxo+45),y2:Y(yb+frontH*0.62),'class':'s-deck','stroke-width':7,'stroke-linecap':'round'});
+    }
+    // fixed toe / lid split and hinge
+    var ty=toe+xToe*Math.tan(th);
+    s+=el('line',{x1:X(xToe),y1:Y(ty)-26,x2:X(xToe),y2:Y(ty)+26,'class':'s-dim','stroke-width':5});
+    s+=el('circle',{cx:X(R),cy:Y(H),r:13,'class':'s-drawer','stroke-width':4});
+    s+=el('text',{x:X(xToe)+fs*0.5,y:Y(ty)+fs*1.6,'font-size':fs*0.8,'class':'s-note'},'fixed toe ◂ | ▸ lift-up lid');
+    s+=el('text',{x:X(R)-fs*0.6,y:Y(H+KERB)-fs*0.6,'font-size':fs*0.8,'text-anchor':'end','class':'s-note'},'hinge');
+    // angle
+    s+=el('text',{x:X(Math.min(420,R*0.3)),y:Y(0)-fs*0.5,'font-size':fs*1.05,'font-weight':600},a.toFixed(1)+'°');
+    // dog
+    var dxm=R*0.55, dym=toe+dxm*Math.tan(th);
+    s+='<g transform="translate('+X(dxm)+' '+(Y(dym)-6)+') rotate('+(-a)+')" class="s-dog">'+
+      dogShapes()+
+      '</g>';
+    s+=el('line',{x1:X(-90),y1:Y(0),x2:X(L+90),y2:Y(0),'class':'s-floor','stroke-width':4});
+    s+=dimH(X(0),X(R),Y(0)+85,'run '+r(R),fs);
+    s+=dimH(X(R),X(L),Y(0)+85,'landing '+r(P),fs);
+    s+=dimH(X(0),X(L),Y(0)+185,'overall '+r(L),fs);
+    s+=dimV(X(L)+55,Y(H),Y(0),r(H),fs);
+    if(toe>0){s+=el('line',{x1:X(0)-30,y1:Y(0),x2:X(0)-30,y2:Y(toe),'class':'s-dim','stroke-width':fs*0.07})+el('text',{x:X(0)-42,y:Y(toe/2)+fs*0.35,'font-size':fs*0.9,'text-anchor':'end','class':'s-dimt'},r(toe));}
+    s+=dimV(X(L)+190,Y(Hm),Y(0),r(Hm)+' bed',fs);
+    var sv=$('svgSide'); sv.setAttribute('viewBox','0 0 '+r(vbW)+' '+r(vbH)); sv.innerHTML=s;
+
+    // ---------- plan ----------
+    var pL=150,pR=80,pT=220,pB=210, pw=L+pL+pR, ph=W+ridge+pT+pB, pf=pw/40;
+    var PX=function(x){return pL+x}, top=pT+ridge; // top = bed-side face of carcass
+    var p='';
+    p+=el('rect',{x:PX(0),y:pT-150,width:L,height:150,'class':'s-mat','stroke-width':3,'stroke-dasharray':'14 10'});
+    p+=el('text',{x:PX(30),y:pT-150+pf*1.3,'font-size':pf*0.85,'class':'s-note'},'mattress');
+    if(ridge>0)p+=el('rect',{x:PX(0),y:pT,width:L,height:ridge,'class':'s-rail'});
+    p+=el('rect',{x:PX(0),y:top,width:L,height:W,'class':'s-panel','stroke-width':4});
+    p+=el('rect',{x:PX(R),y:top-ov,width:P-T,height:W-T+ov,'class':'s-drawer','stroke-width':4});
+    var step=180*Math.cos(th);
+    for(var cx=step;cx<R-20;cx+=step)p+=el('line',{x1:PX(cx),y1:top+T+6,x2:PX(cx),y2:top+W-T-6,'class':'s-thin','stroke-width':4});
+    p+=el('line',{x1:PX(xToe),y1:top+T,x2:PX(xToe),y2:top+W-T,'class':'s-dim','stroke-width':5});
+    p+=el('line',{x1:PX(0),y1:top+W-T/2,x2:PX(L),y2:top+W-T/2,'class':'s-deck','stroke-width':T});
+    p+=el('line',{x1:PX(0),y1:top+T/2,x2:PX(R),y2:top+T/2,'class':'s-deck','stroke-width':T});
+    p+=el('line',{x1:PX(L)-T/2,y1:top,x2:PX(L)-T/2,y2:top+W,'class':'s-deck','stroke-width':T});
+    p+=el('text',{x:PX(R/2),y:top+W/2+pf*0.35,'font-size':pf,'text-anchor':'middle'},'ramp ▸ up');
+    p+=el('text',{x:PX(R+P/2),y:top+W/2+pf*0.35,'font-size':pf,'text-anchor':'middle'},'landing');
+    p+=el('path',{d:'M '+PX(R+P/2)+' '+(top+W+15)+' v 70 m -22 -26 l 22 26 l 22 -26','class':'s-dim','stroke-width':5});
+    p+=el('text',{x:PX(R+P/2),y:top+W+85+pf*1.1,'font-size':pf*0.85,'text-anchor':'middle','class':'s-note'},'drawers');
+    p+=dimH(PX(0),PX(R),top+W+150,r(R),pf);
+    p+=dimV(PX(0)-100,top,top+W,r(W),pf,true);
+    var sp=$('svgPlan'); sp.setAttribute('viewBox','0 0 '+r(pw)+' '+r(ph)); sp.innerHTML=p;
+
+    // ---------- end section ----------
+    var eL=300,eR=250,eT=140,eB=170, ew=ridge+W+eL+eR, eh=Hm+KERB+eT+eB, ef=ew/26;
+    var EX=function(x){return eL+x}, EY=function(y){return eT+Hm+KERB-y};
+    var e='';
+    e+=el('rect',{x:EX(-260),y:EY(Hm),width:260,height:Hm-RAILTOP+60,rx:26,'class':'s-mat','stroke-width':3});
+    e+=el('rect',{x:EX(-40),y:EY(RAILTOP),width:ridge+40,height:RAILTOP-RAILBOT,rx:10,'class':'s-rail'});
+    e+=el('text',{x:EX(-245),y:EY(Hm)+ef*1.4,'font-size':ef*0.8,'class':'s-note'},'mattress');
+    var c0=ridge, c1=ridge+W;
+    e+=el('rect',{x:EX(c0),y:EY(H-T),width:T,height:H-T,'class':'s-panel','stroke-width':3});
+    e+=el('rect',{x:EX(c1-T),y:EY(H+KERB),width:T,height:H+KERB,'class':'s-panel','stroke-width':3});
+    e+=el('rect',{x:EX(c0+T),y:EY(12),width:Wi,height:12,'class':'s-panel','stroke-width':3});
+    e+=el('rect',{x:EX(c0-ov),y:EY(H),width:W-T+ov,height:T,'class':'s-deck','stroke-width':3,style:'fill:var(--ink)'});
+    e+=el('rect',{x:EX(c1-T-LT),y:EY(H-T),width:LT,height:LD,'class':'s-panel','stroke-width':3});
+    for(var j=0;j<2;j++){
+      var by=88+j*(frontH+3);
+      e+=el('rect',{x:EX(c1-T-slide),y:EY(by+boxH),width:slide,height:boxH,'class':'s-drawer','stroke-width':3});
+    }
+    e+=el('line',{x1:EX(-290),y1:EY(0),x2:EX(c1+120),y2:EY(0),'class':'s-floor','stroke-width':4});
+    e+=dimH(EX(c0),EX(c1),EY(0)+90,r(W),ef);
+    if(ov>0)e+=dimH(EX(c0-ov),EX(c0),EY(H+KERB)-30,r(ov)+' over ledge',ef*0.8);
+    e+=dimV(EX(c1)+45,EY(H),EY(0),r(H),ef);
+    e+=dimV(EX(-285),EY(RAILTOP),EY(0),String(RAILTOP),ef*0.8);
+    e+=el('text',{x:EX(c1-T/2),y:EY(H+KERB)-ef*0.6,'font-size':ef*0.8,'text-anchor':'middle','class':'s-note'},'kerb');
+    var se=$('svgEnd'); se.setAttribute('viewBox','0 0 '+r(ew)+' '+r(eh)); se.innerHTML=e;
+
+    // ---------- shop drawings ----------
+    var cs=Math.cos(th), sn=Math.sin(th), lidCut=Math.max(lidLen-3,50), lw=W-T+ov, riserH=Math.max(toe-T,0);
+    var hk2=R+P/2, hk1=Math.min(Math.max((RAILTOP+135-toe-KERB)/Math.tan(th)+20,R-400),R-40);
+    var tn=Math.tan(th), xq=r((xToe+R)/2), ledUnder=function(x){return toe+x*tn-(T+LD)/cs};
+    var hqLo=Math.max(ledUnder(xq)-12,60), hqHi=Math.max(ledUnder(xq+T)-12,60), qCut=hqLo>QU+70;
+    var ks1=Math.max(20,((T+LD)*cs+14-toe)/sn), ks2=(R-(T+LD)*sn)/cs-4;
+    var ledK=function(X,Y){var q=function(s,d){return [X(s*cs+d*sn),Y(toe+s*sn-d*cs)]};return [].concat(q(ks1,T),q(ks2,T),q(ks2,T+LD),q(ks1,T+LD)).join(' ')};
+    var outlineA=function(X,Y){return [X(0),Y(0),X(L),Y(0),X(L),Y(H+KERB),X(R),Y(H+KERB),X(0),Y(toe+KERB)]};
+    var outlineB=function(X,Y){return [X(0),Y(0),X(L),Y(0),X(L),Y(H-T),X(R),Y(H-T),X(R),Y(H+KERB),X(0),Y(toe+KERB)]};
+
+    function panel(id,bed){
+      var f=frame(id,L,H+KERB,210,170,300,290,55), X=f.X, Y=f.Y, fs=f.fs, g='';
+      g+=el('polygon',{points:(bed?outlineB(X,Y):outlineA(X,Y)).join(' '),'class':'s-panel','stroke-width':4});
+      g+=el('polyline',{points:[X(0),Y(toe),X(R),Y(H),X(L),Y(H)].join(' '),'class':'s-thin','stroke-width':3,'stroke-dasharray':'14 10'});
+      var along=function(s0,d,str){var x=X(s0*cs+d*sn), y=Y(toe+s0*sn-d*cs);return '<g transform="rotate('+(-a).toFixed(2)+' '+x.toFixed(1)+' '+y.toFixed(1)+')">'+tx(x.toFixed(1),y.toFixed(1),str,fs*0.7,'start','s-note')+'</g>'};
+      g+=along(R*0.25,-22,'walking surface (top of ply), '+KERB+' below top edge');
+      g+=tx(X(R*0.5),Y(toe+KERB+R*0.5*Math.tan(th))-fs*0.7,a.toFixed(1)+'° slope',fs,'end');
+      g+=el('polygon',{points:ledK(X,Y),'class':'s-thin','stroke-width':2,'stroke-dasharray':'6 6',fill:'none'});
+      g+=along((xq+T+30)/cs,T+LD+fs*0.75,'K ledger '+LT+' × '+LD+', inside face');
+      g+=el('rect',{x:X(xq),y:Y(12+hqLo),width:T,height:hqLo,'class':'s-thin','stroke-width':2,'stroke-dasharray':'6 6',fill:'none'});
+      g+=tx(X(xq)-fs*0.3,Y(12+hqLo*0.45),'Q frame, '+xq+' from toe end',fs*0.7,'end','s-note');
+      g+=dimH(X(0),X(L),Y(0)+95,r(L),fs);
+      g+=dimH(X(0),X(R),Y(0)+200,r(R),fs);
+      g+=dimH(X(R),X(L),Y(0)+200,r(P),fs);
+      g+=dimV(X(0)-45,Y(toe+KERB),Y(0),r(toe+KERB),fs,true);
+      if(!bed){
+        g+=el('rect',{x:X(R+T),y:Y(H-T),width:P-2*T,height:LD,'class':'s-thin','stroke-width':2,'stroke-dasharray':'6 6',fill:'none'});
+        g+=el('rect',{x:X(R+T),y:Y(70+OH),width:OW,height:OH,'class':'s-drawer','stroke-width':4});
+        g+=tx(X(R+cxo),Y(70+OH/2)-fs*0.3,'opening',fs*0.8,'middle');
+        g+=tx(X(R+cxo),Y(70+OH/2)+fs*0.8,r(OW)+' × '+r(OH),fs*0.8,'middle');
+        g+=dimH(X(L-MG),X(L),Y(70)+fs*1.1,String(MG),fs*0.75);
+        g+=dimV(X(L)+55,Y(H+KERB),Y(0),r(H+KERB),fs);
+        g+=dimV(X(L)+190,Y(70),Y(0),'70',fs*0.85);
+      }else{
+        g+=dimV(X(L)+55,Y(H-T),Y(0),r(H-T),fs);
+        g+=dimV(X(R)+45,Y(H+KERB),Y(H-T),r(KERB+T),fs);
+        g+=el('line',{x1:X(R),y1:Y(H+KERB),x2:X(L)+190,y2:Y(H+KERB),'class':'s-thin','stroke-width':2,'stroke-dasharray':'8 8'});
+        g+=dimV(X(L)+190,Y(H+KERB),Y(0),r(H+KERB),fs);
+        g+=el('line',{x1:X(0),y1:Y(RAILTOP),x2:X(L),y2:Y(RAILTOP),'class':'s-thin','stroke-width':2,'stroke-dasharray':'4 8'});
+        g+=tx(X(20),Y(RAILTOP)-fs*0.3,'top of bed rail '+RAILTOP,fs*0.7,'start','s-note');
+        [hk1,hk2].forEach(function(hx){
+          g+=el('rect',{x:X(hx-20),y:Y(RAILTOP+120),width:40,height:115,'class':'s-cut','stroke-width':2});
+          g+=tx(X(hx)+30,Y(RAILTOP+60),'P',fs*0.8,'start');
+        });
+      }
+      f.put(g);
+    }
+    panel('svgPanA',false);
+    panel('svgPanB',true);
+
+    // assembly section
+    (function(){
+      var f=frame('svgAsm',L,H+KERB,210,170,300,290,55), X=f.X, Y=f.Y, fs=f.fs, g='';
+      var pt=function(s,d){return [X(s*cs+d*sn),Y(toe+s*sn-d*cs)]};
+      var quad=function(s1,s2){return [].concat(pt(s1,0),pt(s2,0),pt(s2,T),pt(s1,T)).join(' ')};
+      g+=el('polygon',{points:outlineA(X,Y).join(' '),'class':'s-thin','stroke-width':3});
+      g+=el('rect',{x:X(T),y:Y(12),width:L-2*T,height:12,'class':'s-cut','stroke-width':2});
+      if(riserH>0)g+=el('rect',{x:X(0),y:Y(riserH),width:T,height:riserH,'class':'s-cut','stroke-width':2});
+      g+=el('polygon',{points:quad(0,TOE),'class':'s-cut','stroke-width':2});
+      g+=el('polygon',{points:quad(TOE+3,S),'class':'s-cut','stroke-width':2});
+      g+=el('rect',{x:X(R),y:Y(H),width:P-T,height:T,'class':'s-cut','stroke-width':2});
+      g+=el('rect',{x:X(R),y:Y(H-T),width:T,height:Math.max(H-T-12,10),'class':'s-cut','stroke-width':2});
+      g+=el('rect',{x:X(L-T),y:Y(H+KERB),width:T,height:H+KERB,'class':'s-cut','stroke-width':2});
+      g+=el('polygon',{points:ledK(X,Y),'class':'s-thin','stroke-width':2,'stroke-dasharray':'6 6',fill:'none'});
+      g+=el('rect',{x:X(R+T),y:Y(H-T),width:P-2*T,height:LD,'class':'s-thin','stroke-width':2,'stroke-dasharray':'6 6',fill:'none'});
+      g+=el('polygon',{points:[X(xq),Y(12),X(xq+T),Y(12),X(xq+T),Y(12+hqHi),X(xq),Y(12+hqLo)].join(' '),'class':'s-cut','stroke-width':2});
+      g+=tx(X(xq)-fs*0.3,Y(12+hqLo*0.5),'Q mid frame, '+xq+' from toe end',fs*0.8,'end');
+      g+=tx(X(R*0.3),Y(ledUnder(R*0.3))+fs*0.9,'K ledger',fs*0.7,'start','s-note');
+      for(var j=0;j<2;j++){
+        var yb=88+j*(frontH+3);
+        g+=el('rect',{x:X(L-T-LT),y:Y(yb+boxH/2+LD/2),width:LT,height:LD,'class':'s-cut','stroke-width':2});
+        g+=el('rect',{x:X(R+T+13),y:Y(yb+boxH),width:boxW,height:boxH,'class':'s-drawer','stroke-width':3});
+        g+=tx(X(R+cxo),Y(yb+boxH/2)+fs*0.3,'N',fs*0.8,'middle');
+      }
+      g+=el('circle',{cx:X(R),cy:Y(H),r:12,'class':'s-drawer','stroke-width':4});
+      g+=tx(X(10),pt(TOE,0)[1]-fs*0.5,'C fixed toe',fs*0.8,'start');
+      g+=tx(pt(S*0.45,0)[0],pt(S*0.45+320,0)[1]-fs*0.5,'D lift-up lid',fs*0.8,'start');
+      g+=tx(X(R+(P-T)/2),Y(H)-fs*0.6,'E landing',fs*0.8,'middle');
+      g+=tx(X(L),Y(H+KERB)-fs*0.5,'H end panel',fs*0.8,'end');
+      g+=tx(X(R)-fs*0.4,Y(H*0.45),'G bulkhead',fs*0.8,'end');
+      g+=tx(X(R*0.5),Y(12)-fs*0.4,'J base',fs*0.8,'middle');
+      if(toe>=60)g+=tx(X(T)+12,Y(12)-10,'F riser',fs*0.65,'start');
+      g+=tx(X(R*0.82),Y(H*0.3),'storage',fs*0.8,'middle','s-note');
+      g+=tx(X(R)-fs*0.5,Y(H)-fs*2.0,'hinge',fs*0.8,'end','s-note');
+      g+=tx(X(0),Y(H+KERB)+fs*0.8,'Along the slope: C '+TOE+' + 3 gap + D '+r(lidCut)+' = '+r(S),fs*0.8,'start','s-note');
+      g+=el('line',{x1:X(-90),y1:Y(0),x2:X(L+90),y2:Y(0),'class':'s-floor','stroke-width':4});
+      g+=dimH(X(0),X(L),Y(0)+95,r(L),fs);
+      g+=dimH(X(0),X(R),Y(0)+200,r(R),fs);
+      g+=dimH(X(R),X(L),Y(0)+200,r(P),fs);
+      if(toe>0)g+=dimV(X(0)-45,Y(toe),Y(0),r(toe),fs,true);
+      g+=dimV(X(L)+55,Y(H),Y(0),r(H),fs);
+      g+=dimV(X(L)+190,Y(H+KERB),Y(0),r(H+KERB),fs);
+      f.put(g);
+    })();
+
+    // deck pieces, laid flat
+    (function(){
+      var gap=260, parts=[['C',TOE,Wi],['D',lidCut,Wi-4],['E',P-T,lw]];
+      var tot=TOE+lidCut+(P-T)+2*gap, f=frame('svgDeck',tot,lw,120,110,220,210,55), X=f.X, fs=f.fs, g='', x=0;
+      parts.forEach(function(q){
+        var len=q[1], wd=q[2], yy=110+(lw-wd)/2, cx=X(x+len/2), cy=110+lw/2;
+        g+=el('rect',{x:X(x),y:yy,width:len,height:wd,'class':'s-panel','stroke-width':4});
+        g+=tx(cx,cy-fs*0.3,q[0],fs*1.3,'middle');
+        g+=tx(cx,cy+fs*1.0,r(len)+' × '+r(wd),fs*0.85,'middle');
+        g+=dimH(X(x),X(x+len),110+lw+110,r(len),fs);
+        g+=dimV(X(x+len)+50,yy,yy+wd,r(wd),fs);
+        x+=len+gap;
+      });
+      f.put(g);
+    })();
+
+    // cross panels
+    (function(){
+      var gap=260, hmax=H+KERB, parts=[['F',riserH],['G',Math.max(H-T-12,10)],['H',H+KERB],['Q',Math.ceil(hqHi)]];
+      var f=frame('svgCross',4*Wi+3*gap,hmax,100,120,220,200,58), X=f.X, Y=f.Y, fs=f.fs, g='', x=0;
+      parts.forEach(function(q){
+        var h=q[1], cx=X(x+Wi/2), size=r(Wi)+' × '+r(h);
+        if(q[0]==='Q'&&qCut){
+          g+=el('polygon',{points:[X(x),Y(0),X(x+Wi),Y(0),X(x+Wi),Y(h),X(x+Wi-QU),Y(h),X(x+Wi-QU),Y(QU),X(x+QU),Y(QU),X(x+QU),Y(h),X(x),Y(h)].join(' '),'class':'s-panel','stroke-width':4});
+          g+=tx(cx,Y(QU+(h-QU)/2)-fs*0.6,'Q',fs*1.3,'middle');
+          g+=tx(cx,Y(QU+(h-QU)/2)+fs*0.5,size,fs*0.85,'middle');
+          g+=tx(cx,Y(QU+(h-QU)/2)+fs*1.5,'cut '+r(Wi-2*QU)+' × '+r(h-QU),fs*0.8,'middle','s-note');
+          g+=dimH(X(x),X(x+QU),Y(h)-fs*0.5,String(QU),fs*0.8);
+          g+=dimV(X(x)-40,Y(QU),Y(0),String(QU),fs*0.8,true);
+          g+=dimH(X(x),X(x+Wi),Y(0)+110,r(Wi),fs);
+          g+=dimV(X(x+Wi)+50,Y(h),Y(0),r(h),fs);
+        }else if(h>0){
+          g+=el('rect',{x:X(x),y:Y(h),width:Wi,height:h,'class':'s-panel','stroke-width':4});
+          if(h>fs*3.2){
+            g+=tx(cx,Y(h/2)-fs*0.3,q[0],fs*1.3,'middle');
+            g+=tx(cx,Y(h/2)+fs*1.0,size,fs*0.85,'middle');
+          }else{
+            g+=tx(cx,Y(h)-fs*0.6,q[0]+'  '+size,fs*0.85,'middle');
+          }
+          g+=dimH(X(x),X(x+Wi),Y(0)+110,r(Wi),fs);
+          g+=dimV(X(x+Wi)+50,Y(h),Y(0),r(h),fs);
+        }
+        x+=Wi+gap;
+      });
+      f.put(g);
+    })();
+
+    // drawer opening and fronts
+    (function(){
+      var off=100, f=frame('svgDrw',P+off,H+KERB,190,110,240,200,22), X=f.X, Y=f.Y, fs=f.fs, g='';
+      g+=el('rect',{x:X(0),y:Y(H+KERB),width:P+off,height:H+KERB,'class':'s-panel','stroke-width':4});
+      g+=el('rect',{x:X(off+T),y:Y(70+OH),width:OW,height:OH,'class':'s-drawer','stroke-width':3});
+      for(var j=0;j<2;j++){
+        var yb=73+j*(frontH+3);
+        g+=el('rect',{x:X(off+T+3),y:Y(yb+frontH),width:dw,height:frontH,'class':'s-panel','stroke-width':3});
+        g+=tx(X(off+cxo),Y(yb+frontH/2)+fs*0.3,'M  '+r(dw)+' × '+r(frontH),fs*0.8,'middle');
+      }
+      g+=dimH(X(off+T),X(off+T+OW),Y(0)+95,r(OW),fs);
+      g+=dimH(X(off+P-MG),X(off+P),Y(0)+95,String(MG),fs);
+      g+=dimV(X(off+P)+45,Y(70+OH),Y(70),r(OH),fs);
+      g+=dimV(X(0)-40,Y(70),Y(0),'70',fs,true);
+      g+=dimV(X(0)-40,Y(H+KERB),Y(70+OH),r(H+KERB-70-OH),fs,true);
+      f.put(g);
+    })();
+
+    // anti-tip hook detail
+    (function(){
+      var zb=ridge+3, y0=RAILTOP-150, hh=320, f=frame('svgHook',130+zb+T+50,hh,120,70,150,110,17), fs=f.fs, g='';
+      var X=function(z){return f.X(z+130)}, Y=function(y){return f.Y(y-y0)}, ink='fill:var(--ink);stroke:none';
+      g+=el('rect',{x:X(-130),y:Y(RAILTOP+170),width:130,height:hh,'class':'s-mat','stroke-width':1.5});
+      g+=el('rect',{x:X(0),y:Y(RAILTOP),width:ridge,height:150,'class':'s-rail'});
+      g+=el('rect',{x:X(zb),y:Y(RAILTOP+170),width:T,height:hh,'class':'s-panel','stroke-width':1.5});
+      g+=el('rect',{x:X(-9),y:Y(RAILTOP+9),width:4,height:34,style:ink});
+      g+=el('rect',{x:X(-9),y:Y(RAILTOP+9),width:zb+9,height:4,style:ink});
+      g+=el('rect',{x:X(zb-4),y:Y(RAILTOP+120),width:4,height:115,style:ink});
+      [RAILTOP+50,RAILTOP+95].forEach(function(by){
+        g+=el('line',{x1:X(zb-8),y1:Y(by),x2:X(zb+T+8),y2:Y(by),'class':'s-deck','stroke-width':3});
+      });
+      g+=tx(X(-65),Y(RAILTOP+140),'mattress',fs*0.8,'middle','s-note');
+      g+=tx(X(ridge/2),Y(RAILTOP-90),'rail',fs*0.75,'middle');
+      g+=tx(X(zb+T)+8,Y(RAILTOP-90),'B',fs,'start');
+      g+=dimH(X(-5),X(zb),Y(RAILTOP+170)-14,r(zb+5)+' inside',fs*0.9);
+      g+=dimV(X(-130)-14,Y(RAILTOP+5),Y(RAILTOP-25),'30 lip',fs*0.9,true);
+      g+=dimV(X(zb+T)+26,Y(RAILTOP+120),Y(RAILTOP+5),'115',fs*0.9);
+      g+=tx(X(zb+T)+26,Y(RAILTOP)+fs*0.9,'5 clear',fs*0.75,'start','s-note');
+      g+=tx(X(ridge/2),Y(y0)+fs*1.3,'top of rail '+RAILTOP+' above floor',fs*0.75,'middle','s-note');
+      f.put(g);
+    })();
+    $('capHook').textContent='Section through the bed rail, looking along the bed. The bracket spans the '+r(ridge)+' ledge with '+r(zb+5)+' between the lip and panel B, and its lip drops between the mattress and the rail. Bolts shown as lines through B.';
+
+    $('capAsm').textContent='Cut along the middle of the ramp, seen from the room; the outline of panel A is behind, with the ledgers K and L on it in fine dashed lines. The walking surface is '+r(S)+' long on the slope at '+a.toFixed(1)+'°. D hinges on E along its upper edge and lifts from the lower end.';
+    $('capA').textContent='A, seen from the room. The top edge runs '+KERB+' above the walking surface (dashed). The drawer opening starts 70 above the bottom edge and stops '+MG+' short of the landing end, so a solid strip of panel is left there. Fine dashed lines show the ledgers K and L and the mid frame Q on the inside face.';
+    $('capB').textContent='B, drawn the same way round as A. No drawer opening and no landing ledger; ledger K and mid frame Q as on A. Under the landing the top edge drops '+(KERB+T)+' so that E can pass over it towards the mattress. Hook brackets P are centred '+r(hk1)+' and '+r(hk2)+' from the toe end, on the face towards the bed, with their undersides '+(RAILTOP+5)+' above the floor.';
+    $('capDeck').textContent='Laid flat, length × width. C: front edge rounded over, fixed. D: upper end bevelled '+a.toFixed(1)+'° to close against E, with 2 clear each side. E: projects '+r(ov)+' beyond the outer face of B to reach the mattress.';
+    $('capCross').textContent='Width × height. All four fit between A and B, which are '+r(Wi)+' apart. F sits under the front of C; G stands on the base J and carries the edge of E. Q stands on J with its toe-side face '+xq+' from the toe end: '+(qCut?'uprights and bottom rail '+QU+' wide, inside corners of the cut-out radiused 30, and the':'left solid at this height, with its')+' top bevelled '+a.toFixed(1)+'° to fit tight under the ledgers K ('+r(hqLo)+' high on the toe-side face, '+r(hqHi)+' on the other).';
+    $('capDrw').textContent='Fronts M inset in the opening in A with 3 gaps all round. Each box N is '+r(boxW)+' wide × '+slide+' deep × '+r(boxH)+' high outside, on '+slide+' full-extension slides fixed to G on one side and to packers R on H on the other. The opening is '+r(OW)+' wide and stops '+MG+' short of the landing end; the packers ('+LT+' thick) bring the slides out flush with it.';
+
+    // ---------- options ----------
+    var L18=rise/Math.tan(18*Math.PI/180)+P, land=450, Wsb=Math.max(W,700);
+    var runSb=2*Math.max(L-P-land,100), aSb=deg(Math.atan(rise/runSb));
+    var aFlat=deg(Math.atan((Hm-20)/R));
+    var rows=[
+      ['Straight, no steps: floor to 20 mm below the mattress',aFlat,r(L)+' × '+r(W),'The first version. Every millimetre of height is climbed on the slope.',''],
+      ['Straight, with a '+r(toe)+' mm step on and a '+r(drop)+' mm step up to the mattress (drawn above)',a,r(L)+' × '+r(W),'Two small steps for Hercules. Full storage, drawers, simplest build.','pick'],
+      ['Same steps, lengthened to reach 18°',18,r(L18)+' × '+r(W),(L18>L?'Needs '+r(L18-L)+' mm more floor than now.':'Already there.')+' Same build, bigger storage wedge.',''],
+      ['Same steps as a switchback: up the room side, turn on a half-height landing, back up the bed side',aSb,r(L)+' × '+r(Wsb),'Two lanes about '+r((Wsb-3*T)/2)+' mm wide, a 180° turn half way, roughly double the joinery, and the lift-up lid storage is lost.','']
+    ];
+    $('optBody').innerHTML=rows.map(function(o){return '<tr class="'+o[4]+'"><td>'+o[0]+'</td><td class="num">'+o[1].toFixed(1)+'°</td><td class="num">'+o[2]+'</td><td>'+o[3]+'</td></tr>'}).join('');
+
+    // ---------- cut list ----------
+    var cuts=[
+      ['A · Room-side panel',1,r(L)+' × '+r(H+KERB),'18 mm ply. Profile as drawn, with the '+r(OW)+' × '+r(OH)+' drawer opening, '+MG+' in from the landing end.',L*(H+KERB)*0.6],
+      ['B · Bed-side panel',1,r(L)+' × '+r(H+KERB),'18 mm ply. As A without the opening; top edge cut down to '+r(H-T)+' under the landing.',L*(H+KERB)*0.6],
+      ['C · Fixed toe',1,TOE+' × '+r(Wi),'18 mm ply. Front edge rounded over. Glued and screwed to K and F.',TOE*Wi],
+      ['D · Ramp lid',1,r(lidCut)+' × '+r(Wi-4),'18 mm ply. Upper end bevelled '+a.toFixed(1)+'° to close against E; 2 mm clear each side.',lidCut*Wi],
+      ['E · Landing deck',1,r(P-T)+' × '+r(lw),'18 mm ply. Projects '+r(ov)+' beyond the outer face of B.',(P-T)*lw],
+      ['F · Toe riser',1,r(Wi)+' × '+r(riserH),'18 mm ply. Between A and B at the front; trim the top to sit under C.',Wi*riserH],
+      ['G · Bulkhead',1,r(Wi)+' × '+r(Math.max(H-T-12,10)),'18 mm ply. Stands on J and carries the front edge of E.',Wi*(H-T-12)],
+      ['H · End panel',1,r(Wi)+' × '+r(H+KERB),'18 mm ply. Between A and B at the landing end, to kerb height.',Wi*(H+KERB)],
+      ['J · Base',1,r(L-2*T)+' × '+r(Wi),'12 mm ply. Between A and B, from F to H.',0],
+      ['K · Ramp ledgers',2,r(ks2-ks1)+' × '+LD+' × '+LT,'Solid timber, '+LT+' off the panel × '+LD+' deep. Inside A and B, top edge 18 below the walking-surface line, measured square to the slope. Glued, and screwed through the panel every 150.',0],
+      ['L · Landing ledgers',2,r(P-2*T)+' and '+r(Wi-LT)+' × '+LD+' × '+LT,'Solid timber, same section as K. One inside A and one inside H, tops 18 below the landing surface. Glued, and screwed every 150.',0],
+      ['M · Drawer fronts',2,r(dw)+' × '+r(frontH),'18 mm ply, inset in the opening with 3 mm gaps.',2*dw*frontH],
+      ['N · Drawer boxes',2,r(boxW)+' × '+r(slide)+' × '+r(boxH),'12 mm ply, outside width × depth × height. Box construction to the carpenter’s preference.',0],
+      ['Q · Mid frame',1,r(Wi)+' × '+Math.ceil(hqHi),'18 mm ply. '+(qCut?'U-shaped: '+r(Wi-2*QU)+' × '+(Math.ceil(hqHi)-QU)+' cut out of the top, leaving '+QU+' uprights and an '+QU+' bottom rail.':'Solid.')+' Toe-side face '+xq+' from the toe end. Glued and screwed to A, B and J.',Wi*hqHi*0.6],
+      ['R · Slide packers',2,r(slide)+' × '+LD+' × '+LT,'Solid timber, same section as K. On H behind each drawer slide, face flush with the edge of the opening.',0],
+      ['Traction battens',Math.max(Math.floor(S/180)-1,1),r(Wi-10)+' long','6 mm half-round, under the carpet at 180 centres.',0]
+    ];
+    $('cutBody').innerHTML=cuts.map(function(c){return '<tr><td>'+c[0]+'</td><td class="num">'+c[1]+'</td><td class="num">'+c[2]+'</td><td>'+c[3]+'</td></tr>'}).join('');
+    var area=cuts.reduce(function(t,c){return t+c[4]},0)/1e6;
+    $('sheetNote').textContent='About '+area.toFixed(1)+' m² of 18 mm plywood net of the profile offcuts, so allow '+Math.max(2,Math.ceil(area*1.3/2.88))+' sheets of 2400 × 1200, plus one sheet of 12 mm for the base and drawer boxes, and about '+(Math.ceil((2*(ks2-ks1)+(P-2*T)+(Wi-LT)+2*slide)/1e3*1.1*10)/10).toFixed(1)+' m of '+LT+' × '+LD+' solid timber for K, L and R. The two side panels nest head to tail on one sheet'+(L>2400?' only if the sheet is longer than 2400; over that length they need a joint or a 2700/3000 sheet.':'.');
+    $('hwList').innerHTML=[
+      'Continuous (piano) hinge, '+r(Wi-10)+' mm, joining D to E',
+      'Pair of gas struts or a locking lid stay, sized for a '+lidKg.toFixed(0)+' kg lid',
+      'Two pairs of '+slide+' mm full-extension drawer slides, and two pulls',
+      'Short-pile carpet, about '+((S+P)*Wi/1e6).toFixed(1)+' m², and contact adhesive',
+      'Two hook brackets P, 40 × 4 flat steel bent to the drawing and painted or powder coated, with four M6 bolts, washers and T-nuts',
+      'Self-adhesive felt for the brackets and for the face of B that touches the bed frame'
+    ].map(function(h){return '<li>'+h+'</li>'}).join('');
+  }
+
+  ['inHm','inL','inP','inW','inRidge','inDrop','inToe'].forEach(function(id){$(id).addEventListener('input',draw);$(id).addEventListener('change',draw)});
+  // Side profile of a dachshund facing right. Origin at ground level under the belly, y negative upwards, 1 unit = 1 mm.
+  function dogShapes(){
+    var tan='fill:var(--timber)';
+    var body='M -190 -140 C -205 -195 -165 -222 -110 -220 L 120 -222 C 165 -222 192 -195 192 -150 C 192 -105 150 -78 105 -80 C 40 -84 -50 -105 -100 -100 C -145 -96 -180 -105 -190 -140 Z';
+    var head='M 100 -222 C 160 -235 220 -262 280 -264 C 310 -265 332 -255 345 -238 L 420 -208 C 436 -200 436 -180 420 -176 L 335 -170 C 300 -168 270 -168 250 -160 C 225 -150 205 -140 192 -125 L 120 -150 Z';
+    return el('rect',{x:84,y:-95,width:32,height:87,rx:12})+
+      el('rect',{x:-112,y:-88,width:30,height:80,rx:12})+
+      el('ellipse',{cx:108,cy:-9,rx:28,ry:10,style:tan})+
+      el('ellipse',{cx:-90,cy:-9,rx:26,ry:10,style:tan})+
+      el('path',{d:'M -188 -165 C -235 -170 -270 -150 -295 -115',style:'fill:none;stroke:var(--ink);stroke-width:14;stroke-linecap:round'})+
+      el('path',{d:body})+
+      el('ellipse',{cx:-140,cy:-125,rx:48,ry:50})+
+      el('rect',{x:-156,y:-90,width:32,height:82,rx:12})+
+      el('rect',{x:120,y:-95,width:36,height:87,rx:12})+
+      el('ellipse',{cx:-132,cy:-9,rx:30,ry:10,style:tan})+
+      el('ellipse',{cx:150,cy:-9,rx:32,ry:10,style:tan})+
+      el('path',{d:head})+
+      el('line',{x1:205,y1:-250,x2:215,y2:-147,style:'stroke:var(--gum);stroke-width:9;stroke-linecap:round'})+
+      el('ellipse',{cx:280,cy:-205,rx:27,ry:50,transform:'rotate(8 280 -205)',style:'stroke:var(--sheet);stroke-width:3'})+
+      el('circle',{cx:332,cy:-226,r:5,style:'fill:var(--sheet)'});
+  }
+  function drawDog(){
+    var fs=24,d='';
+    d+=el('line',{x1:-420,y1:0,x2:490,y2:0,'class':'s-floor','stroke-width':2});
+    d+='<g class="s-dog">'+
+      dogShapes()+
+      '</g>';
+    d+=el('line',{x1:-335,y1:-220,x2:-170,y2:-220,'class':'s-thin','stroke-width':1.5,'stroke-dasharray':'6 5'});
+    d+=dimV(-335,-220,0,'220',fs,true);
+    d+=dimH(-132,150,60,'280 paw to paw',fs);
+    d+=dimH(-200,192,125,'≈ 380 rump to chest',fs);
+    d+=dimH(-200,432,-310,'≈ 620 rump to nose',fs);
+    var sd=$('svgDog'); sd.setAttribute('viewBox','-440 -400 950 550'); sd.innerHTML=d;
+  }
+  drawDog();
+  draw();
+})();
+</script>

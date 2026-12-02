@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Claude Code local state
+.claude/settings.local.json
+.claude/tmp/
+.claude/*.jsonl
+.claude/*-*-*-*-*/
